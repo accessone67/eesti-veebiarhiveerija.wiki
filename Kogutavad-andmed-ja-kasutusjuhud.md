@@ -8,7 +8,7 @@ kodanikukontrollis kasutada.
 
 | Andmekiht | Mis see on? | Uuenemise sagedus | Kust saab? |
 |---|---|---|---|
-| **Waybacki hetketõmmised** | Täpsed, ajatembeldatud koopiad igast jälgitavast leheküljest Internet Archive'is. | 2× ööpäevas (umbes 02:00 ja 14:00 UTC) | Lingid leiad [STATUS.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/STATUS.md) ja Exceli tabelist. |
+| **Waybacki hetketõmmised** | Täpsed, ajatembeldatud koopiad igast jälgitavast leheküljest Internet Archive'is. | 2× ööpäevas (umbes 03:00 ja 15:00 UTC) | Lingid leiad [STATUS.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/STATUS.md) ja Exceli tabelist. |
 | **STATUS.md** | Inimloetav aruanne: kokkuvõte, muudatused, kõik lehed valdkondade kaupa, tõrked. | Pärast iga jooksu | [STATUS.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/STATUS.md) |
 | **snapshots.csv** | Exceli-valmis tabel kõigi lehtede ja nende olekutega. | Pärast iga jooksu | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) |
 | **events.xml** | RSS/Atom voog sündmustest (kadunud, kolinud, taastunud lehed). | Pärast iga jooksu | [events.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/events.xml) |
@@ -16,7 +16,7 @@ kodanikukontrollis kasutada.
 
 ## snapshots.csv veergude kirjeldus
 
-Exceli tabelis on 12 veergu. Siin on igaühe selgitus ja näidisväärtus.
+Exceli tabelis on 14 veergu. Siin on igaühe selgitus ja näidisväärtus.
 
 | Veerg | Selgitus | Näidisväärtus |
 |---|---|---|
@@ -32,6 +32,8 @@ Exceli tabelis on 12 veergu. Siin on igaühe selgitus ja näidisväärtus.
 | `ava_koopia_url` | Otselink täpsele salvestatud koopiale. | `https://web.archive.org/web/20261207063800/https://www.riigikohus.ee/et/kontaktid` |
 | `vordle_muudatusi_url` | Link Wayback Machine'i muudatuste vaatesse, kus näeb lisatud ja kustutatud sisu. | `https://web.archive.org/web/changes/https://www.riigikohus.ee/et/kontaktid` |
 | `ajalugu_url` | Link kõigile selle lehe salvestatud hetkedele. | `https://web.archive.org/web/*/https://www.riigikohus.ee/et/kontaktid` |
+| `onnestumine_protsent` | Lehe ajalooline õnnestumise määr protsentides (õnnestunud arhiveerimiskatsed / katsed). Tühi, kui katseid veel pole. | `100` |
+| `onnestumine` | Sama määr loetaval kujul: protsent ja sulgudes `õnnestunud/katsed`. | `100% (3/3)` |
 
 ## Kuus uuriva ajakirjanduse ja kodanikukontrolli kasutusjuhtu
 
