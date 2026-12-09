@@ -6,15 +6,17 @@ projekti alus – seepärast on kõik siin kirjeldatud reeglid avalikud.
 
 ## Kuidas automaatne arhiveerimine töötab
 
-- **Kaks korda ööpäevas** – süsteem käivitub umbes kell **02:17** ja **14:17 UTC**
-  (Eestis talveajal **04:17** ja **16:17 EET**).
+- **Üks kord ööpäevas (öösel)** – süsteem käivitub Eesti aja järgi umbes kell
+  **03:41** (**01:41 UTC**; talvel **03:41 EET**, suvel **04:41 EEST**).
 - **Ajakava on parima pingutusega** – GitHub Actionsi ajastatud jooksud võivad
   kõrge koormuse ajal hilineda või sootuks vahele jääda, ilma et sellest jääks
   maha ebaõnnestunud jooksu. Seetõttu valvab eraldi töövoog (`schedule-watchdog.yml`)
-  iga tund viimase jooksu vanust ja käivitab arhiveerimise uuesti, kui viimane
-  edukas jooks on vanem kui ~13 tundi. Andmete vananemine on seega tavaliselt
-  tunni, mitte poole ööpäeva küsimus – ja kui see peaks juhtuma, on sellest
-  `STATUS.md`-s nähtav hoiatus ning avatud Issue sildiga `stale-run`.
+  iga tund, kas ajastatud jooks on tegelikult käivitunud, ja käivitab
+  arhiveerimise uuesti, kui see on jäänud vahele (pluss ~2 h varu). Andmete
+  vananemine on seega tavaliselt tunni, mitte ööpäeva küsimus – ja kui see peaks
+  juhtuma, on sellest `STATUS.md`-s nähtav hoiatus ning avatud Issue sildiga
+  `stale-run`. Järelevalve tagab, et arhiveerimine toimub kindlalt vähemalt kord
+  24 tunni jooksul, mitte ei jää vahelejäänud jooksu järel ootama järgmist päeva.
 - **Vanim-enne järjekord** – lehti töödeldakse nii, et kõige kauem ilma uue
   koopiata olnud lehed saavad järje esimesena.
 - **Juhuslik nihe** – igale lehele lisatakse juhuslik ajavahemik, nii et
@@ -22,12 +24,30 @@ projekti alus – seepärast on kõik siin kirjeldatud reeglid avalikud.
 - **Automaatne duplikaatide välistamine** – korduvad aadressid eemaldatakse iga
   jooksu käigus, nii et ühte lehte ei salvestata tarbetult mitu korda.
 
+## Isikkooseisu muudatuste tuvastamine
+
+Lisaks lehtede arhiveerimisele otsib süsteem pärast iga jooksu automaatselt,
+kas mõne asutuse **isikkooseis** (kontaktide/personali nimekiri) on muutunud:
+
+- võrreldakse iga lehe **viimast** arhiveeritud koopiat **eelmise õnnestunud**
+  koopiaga;
+- võrdlus toimub **ainult Wayback Machine'i** koopiate põhjal – originaallehti
+  ei külastata;
+- isikkooseisust arvutatakse **sõrmejälg** (räsi) ja gitti salvestatakse ainult
+  räsi, isikute arv ja viide – nimesid, ametikohti ega kontaktandmeid ei
+  salvestata;
+- muutus jääb kirja kumulatiivsesse
+  [ISIKKOOSEIS-MUUDATUSED.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/ISIKKOOSEIS-MUUDATUSED.md)-sse
+  ja RSS-voo
+  [roster-muudatused.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml)
+  kaudu saab sellest automaatselt teada.
+
 ## Kuidas süsteem tõrkeid kohtleb
 
 - **Ajutised tõrked ei kustuta lehte** – kui server või võrk korraks ebaõnnestub,
   proovib süsteem hiljem uuesti ega märgi lehte kadunuks.
 - **Püsiva vea korral paus** – kui leht ebaõnnestub korduvalt (6 järjestikust
-  kontrolli, ligikaudu 3 päeva), pannakse see automaatselt pausile.
+  kontrolli, ligikaudu 6 päeva), pannakse see automaatselt pausile.
 - **Taastamiskatse** – pausil olevaid lehti proovitakse pärast vähemalt **7 päeva**
   juhuslikel hetkedel uuesti; kui leht jälle töötab, taastatakse see arhiivi.
 - **Varasem koopia säilib** – isegi kui leht on pausil või tõrkunud, jääb viimane
@@ -49,6 +69,10 @@ projekti alus – seepärast on kõik siin kirjeldatud reeglid avalikud.
 - **Failimanused** – arhiveeritakse konkreetne HTML-leht, mitte kogu domeeni
   PDF-arhiiv; üksikud manused (PDF-id, dokumendid) ei pruugi alati kaasa
   talletuda.
+- **Isikkooseisu tuvastamise piirangud** – lehed, kus kontaktandmed laetakse
+  alles brauseris (JavaScript/SPA) või kus nimekiri on väga väike (alla 3
+  isiku), jäetakse võrdlusest välja. Järsud, üle 50% kõikumised loetakse pigem
+  lehe/parseri tõrkeks kui personalimuutuseks ja neid ei avaldata.
 
 ## Andmekaitse ja sõltumatus
 
@@ -62,3 +86,8 @@ projekti alus – seepärast on kõik siin kirjeldatud reeglid avalikud.
 
 Tegemist on sõltumatu avatud lähtekoodiga kodanikualgatusega, mille autor ja
 haldaja on **Tambet Paide** (`@accessone67`).
+
+Projekti tegevuse õiguslik alus Avaliku teabe seaduse (AvTS) järgi on selgitatud
+lehel [Õiguslik alus (AvTS)](Oiguslik-alus-AvTS); täpne paragrahvidele viitav
+analüüs on repositooriumi failis
+[OIGUSLIK-ANALUUS.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/OIGUSLIK-ANALUUS.md).

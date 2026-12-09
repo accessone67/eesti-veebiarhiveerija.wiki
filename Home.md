@@ -1,8 +1,8 @@
 # Eesti veebiarhiveerija – käsiraamat
 
 **Eesti veebiarhiveerija** on tasuta ja avalik arhiiv, mis salvestab Eesti
-meediaväljaandeid ning avaliku sektori kontakt- ja infolehti automaatselt kaks
-korda ööpäevas. Iga lehekülg jõuab sõltumatu ajatempliga koopiana rahvusvahelise
+meediaväljaandeid ning avaliku sektori kontakt- ja infolehti automaatselt üks
+kord ööpäevas. Iga lehekülg jõuab sõltumatu ajatempliga koopiana rahvusvahelise
 **Internet Archive'i** (Wayback Machine) arhiivi, nii et avalikku teavet ei saa
 hiljem vaikselt muuta ega kustutada. Selle käsiraamatu ja kõigi andmete
 kasutamiseks ei ole vaja ühtegi tehnilist oskust – piisab tavalisest
@@ -15,6 +15,7 @@ veebilehitsejast ja tabelitarkvarast.
 | 🟢 **Reaalajas seis ja muudatused** | [STATUS.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/STATUS.md) | Kõigi jälgitavate lehtede hetkeseis, muudatused ja lingid koopiatele. |
 | 📊 **Exceli tabel** | [snapshots.csv](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/snapshots.csv) | Kõik lehed ühes tabelis – filtreeri, sordi ja analüüsi. |
 | 🔔 **Muudatuste voog** | [events.xml](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/events.xml) | Automaatsed teavitused kadunud, kolinud või taastunud lehtedest. |
+| 👥 **Isikkooseisu muudatused** | [ISIKKOOSEIS-MUUDATUSED.md](https://github.com/accessone67/eesti-veebiarhiveerija/blob/main/ISIKKOOSEIS-MUUDATUSED.md) ja [RSS](https://raw.githubusercontent.com/accessone67/eesti-veebiarhiveerija/main/exports/roster-muudatused.xml) | Automaatsed teavitused asutuste isikkooseisu muutustest. |
 | ➕ **Soovita uus leht** | [veebivorm](https://github.com/accessone67/eesti-veebiarhiveerija/issues/new?template=lisa-url.yml) | Lisa arhiivi leht, mida peaksime jälgima. |
 
 ## Mida projekt võimaldab ajakirjanikule ja kodanikule?
@@ -55,3 +56,5 @@ veebilehitsejast ja tabelitarkvarast.
   teatada vigadest ilma tehniliste oskusteta.
 - **[Metoodika ja piirangud](Metoodika-ja-piirangud)** – kuidas arhiveerimine
   töötab, kuidas tõrkeid käsitletakse ja millised on piirangud.
+- **[Õiguslik alus (AvTS)](Oiguslik-alus-AvTS)** – millel põhineb projekti
+  seaduslikkus Avaliku teabe seaduse järgi ja mida projekt teadlikult ei tee.
